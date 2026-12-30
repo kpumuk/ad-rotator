@@ -1,0 +1,169 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - master
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  dependencies:
+    name: Development Dependencies
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22.24.0"
+          cache: pnpm
+
+      - name: Install development dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Check dependency security
+        run: pnpm audit
+
+  zizmor:
+    name: GitHub Actions Security
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Run zizmor
+        uses: zizmorcore/zizmor-action@1b4550e929643b8b26a62303c6bd64814271a4f1 # v0.9.2
+        with:
+          advanced-security: false
+          annotations: true
+          persona: pedantic
+
+  phpunit:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - php: "7.0"
+            phpunit: "6"
+          - php: "7.1"
+            phpunit: "7"
+          - php: "7.2"
+            phpunit: "8"
+          - php: "7.3"
+            phpunit: "9"
+          - php: "7.4"
+            phpunit: "9"
+          - php: "8.0"
+            phpunit: "9"
+          - php: "8.1"
+            phpunit: "10"
+          - php: "8.2"
+            phpunit: "10"
+          - php: "8.3"
+            phpunit: "10"
+          - php: "8.4"
+            phpunit: "10"
+          - php: "8.5"
+            phpunit: "10"
+
+    name: PHP ${{ matrix.php }}
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+          extensions: dom, mbstring, xml, xmlwriter
+          tools: phpunit:${{ matrix.phpunit }}
+
+      - name: Show runtime versions
+        run: |
+          php --version
+          phpunit --version
+
+      - name: Run PHPUnit
+        run: phpunit --configuration tests/phpunit.xml
+
+  wordpress:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        wordpress:
+          - "6.7"
+          - "6.8"
+          - "6.9"
+          - "7.0"
+          - "7.1"
+          - "7.2"
+
+    name: WordPress ${{ matrix.wordpress }}
+
+    services:
+      mysql:
+        image: mariadb:10.11@sha256:407fccb51e710f34752c1a3ef9b936d1f55f38d4ac7fa043b3759742d266fd9a
+        env:
+          MARIADB_ROOT_PASSWORD: root
+        ports:
+          - 3306/tcp
+        options: >-
+          --health-cmd="mariadb-admin ping --host=127.0.0.1 --user=root --password=root"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=6
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up PHP
+        uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # 2.41.0
+        with:
+          php-version: "8.2"
+          coverage: none
+          extensions: dom, mbstring, mysqli, xml, xmlwriter
+
+      - name: Install Composer dependencies
+        run: composer install --no-interaction --prefer-dist
+
+      - name: Install MySQL client
+        run: sudo apt-get update && sudo apt-get install -y default-mysql-client
+
+      - name: Install WordPress test suite
+        env:
+          MYSQL_PORT: ${{ job.services.mysql.ports['3306'] }}
+          WORDPRESS_VERSION: ${{ matrix.wordpress }}
+          WP_INSTALL_TESTS_SKIP_UPDATE_CHECK: "true"
+        run: |
+          bin/install-wp-tests.sh ad_rotator_test root root "127.0.0.1:${MYSQL_PORT}" "${WORDPRESS_VERSION}"
+
+      - name: Run WordPress integration tests
+        run: vendor/bin/phpunit --configuration tests/phpunit-wp.xml

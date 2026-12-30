@@ -1,5 +1,6 @@
 # Ad Rotator
 
+[![CI](https://github.com/kpumuk/ad-rotator/actions/workflows/ci.yml/badge.svg)](https://github.com/kpumuk/ad-rotator/actions/workflows/ci.yml)
 [![WordPress Plug-In Version](https://img.shields.io/wordpress/plugin/v/ad-rotator.svg)](https://wordpress.org/plugins/ad-rotator/)
 
 Ad Rotator is a WordPress widget that shows one randomly chosen piece of HTML from a list on every page load. Separate the pieces with `<!--more-->`. See [readme.txt](readme.txt) for the user documentation.
