@@ -1,0 +1,15 @@
+.git
+.github
+.gitignore
+.distignore
+.wp-env.json
+
+README.md
+composer.json
+composer.lock
+mise.toml
+package.json
+pnpm-lock.yaml
+
+bin
+tests

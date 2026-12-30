@@ -1,0 +1,33 @@
+[tools]
+php = "8.2"
+composer = "2.11.4"
+node = "22.24.0"
+pnpm = "10.34.10"
+
+[tasks.bootstrap]
+description = "Install PHP and Node dependencies for local development"
+run = "composer install && pnpm install"
+
+[tasks.test]
+description = "Run the local PHPUnit suite"
+run = "vendor/bin/phpunit --configuration tests/phpunit.xml"
+
+[tasks.test-wp]
+description = "Run WordPress integration tests (requires WP test suite + MySQL)"
+run = "vendor/bin/phpunit --configuration tests/phpunit-wp.xml"
+
+[tasks.wp-start]
+description = "Start the local WordPress environment"
+run = "pnpm run wp-env:start"
+
+[tasks.wp-stop]
+description = "Stop the local WordPress environment"
+run = "pnpm run wp-env:stop"
+
+[tasks.wp-destroy]
+description = "Destroy the local WordPress environment"
+run = "pnpm run wp-env:destroy"
+
+[tasks.wp-update]
+description = "Rebuild the local WordPress environment with updated sources"
+run = "pnpm run wp-env:update"
