@@ -53,7 +53,7 @@ class Ad_Rotator_Widget extends WP_Widget {
     if (current_user_can('unfiltered_html'))
       $instance['text'] = $new_instance['text'];
     else
-      $instance['text'] = wp_filter_post_kses($new_instance['text']);
+      $instance['text'] = wp_kses_post($new_instance['text']);
 
     return $instance;
   }

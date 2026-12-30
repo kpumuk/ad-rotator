@@ -41,13 +41,17 @@ class WidgetWPTest extends WP_UnitTestCase
         $this->assertSame($code, $this->saveWidget('', $code)['text']);
     }
 
+    public function test_user_without_unfiltered_html_saves_quotes_and_backslashes_exactly()
+    {
+        $this->denyUnfilteredHtml();
+        $code = "<a href=\"https://example.com/\">it's C:\\ads</a>\n<!--more-->\n<p>second</p>";
+
+        $this->assertSame($code, $this->saveWidget('', $code)['text']);
+    }
+
     public function test_user_without_unfiltered_html_cannot_save_scripts()
     {
-        $deny = function ($capabilities) {
-            $capabilities['unfiltered_html'] = false;
-            return $capabilities;
-        };
-        add_filter('user_has_cap', $deny);
+        $this->denyUnfilteredHtml();
 
         $text = $this->saveWidget('', '<p>ad</p><!--more--><script>alert(1)</script><p>other</p>')['text'];
 
@@ -66,6 +70,14 @@ class WidgetWPTest extends WP_UnitTestCase
 
         $this->assertStringContainsString('value="A &quot;quoted&quot; title"', $html);
         $this->assertStringNotContainsString('<script>', $html);
+    }
+
+    private function denyUnfilteredHtml()
+    {
+        add_filter('user_has_cap', function ($capabilities) {
+            $capabilities['unfiltered_html'] = false;
+            return $capabilities;
+        });
     }
 
     /**

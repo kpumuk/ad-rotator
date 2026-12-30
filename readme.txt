@@ -1,7 +1,7 @@
 === Ad Rotator ===
 Contributors: kpumuk
 Tags: ads, advertisements, ad, widget, rotate, sidebar, adsense, clicksor, chitika
-Requires at least: 2.8.0
+Requires at least: 2.9
 Tested up to: 2.8.2
 Stable tag: 2.0.3
 
