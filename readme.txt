@@ -1,7 +1,7 @@
 === Ad Rotator ===
 Contributors: kpumuk
 Tags: ads, advertisements, widget, rotate, sidebar
-Requires at least: 2.9
+Requires at least: 4.6
 Requires PHP: 7.0
 Tested up to: 7.2
 Stable tag: 2.0.4

@@ -4,7 +4,7 @@ Plugin Name: Ad Rotator
 Plugin URI: https://kpumuk.info/projects/wordpress-plugins/ad-rotator/
 Description: Simple widget to display random HTML code (advertisements) from a given group of HTML-chunks separated with <tt>&lt;!&#45;&#45;more&#45;&#45;&gt;</tt> on sidebar.
 Version: 2.0.4
-Requires at least: 2.9
+Requires at least: 4.6
 Requires PHP: 7.0
 Author: Dmytro Shteflyuk
 Author URI: https://kpumuk.info/
@@ -33,9 +33,9 @@ if (!defined('ABSPATH')) exit;
 
 class Ad_Rotator_Widget extends WP_Widget {
   function __construct() {
-    $widget_ops = array('classname' => 'widget_ad_rotator', 'description' => __('Rotate ads on your sidebar'));
+    $widget_ops = array('classname' => 'widget_ad_rotator', 'description' => __('Rotate ads on your sidebar', 'ad-rotator'));
     $control_ops = array('width' => 400, 'height' => 350);
-    parent::__construct('ad_rotator', __('Ad Rotator'), $widget_ops, $control_ops);
+    parent::__construct('ad_rotator', __('Ad Rotator', 'ad-rotator'), $widget_ops, $control_ops);
   }
   
   function widget($args, $instance) {
@@ -71,11 +71,15 @@ class Ad_Rotator_Widget extends WP_Widget {
 ?>    
     <p>
       <label for="<?php echo $this->get_field_id('title'); ?>">
-        Title:
+        <?php esc_html_e('Title:', 'ad-rotator'); ?>
+
         <input class="widefat" id="<?php echo $this->get_field_id('title'); ?>" name="<?php echo $this->get_field_name('title'); ?>" type="text" value="<?php echo esc_attr($title); ?>" />
       </label>
     </p>
-    <p><label for="<?php echo $this->get_field_id('text'); ?>">HTML Text (chunks are separated with <tt>&lt;!--more--&gt;</tt>):</label></p>
+    <p><label for="<?php echo $this->get_field_id('text'); ?>"><?php
+      /* translators: %s: the <!--more--> separator */
+      printf(esc_html__('HTML Text (chunks are separated with %s):', 'ad-rotator'), '<tt>&lt;!--more--&gt;</tt>');
+    ?></label></p>
     <textarea class="widefat" rows="16" cols="20" id="<?php echo $this->get_field_id('text'); ?>" name="<?php echo $this->get_field_name('text'); ?>"><?php echo $text; ?></textarea>
 <?php
   }
