@@ -114,4 +114,4 @@ if [[ "$DRY_RUN" == "1" ]]; then
     exit 0
 fi
 
-svn commit "${SVN_AUTH_ARGS[@]}" -m "Sync assets from master" "$SVN_DIR/assets"
+svn commit "${SVN_AUTH_ARGS[@]}" -m "Sync assets from main" "$SVN_DIR/assets"

@@ -97,11 +97,11 @@ git -C "$ROOT" rev-parse -q --verify "refs/tags/$TAG^{commit}" >/dev/null \
 
 TAG_COMMIT="$(git -C "$ROOT" rev-parse "refs/tags/$TAG^{commit}")"
 
-git -C "$ROOT" show-ref --verify --quiet refs/remotes/origin/master \
-    || fail "origin/master is not available locally"
+git -C "$ROOT" show-ref --verify --quiet refs/remotes/origin/main \
+    || fail "origin/main is not available locally"
 
-git -C "$ROOT" merge-base --is-ancestor "$TAG_COMMIT" refs/remotes/origin/master \
-    || fail "Tag $TAG is not reachable from origin/master"
+git -C "$ROOT" merge-base --is-ancestor "$TAG_COMMIT" refs/remotes/origin/main \
+    || fail "Tag $TAG is not reachable from origin/main"
 
 PLUGIN_FILE_CONTENT="$(git_show_tag_file "$TAG" adrotator.php)"
 README_FILE_CONTENT="$(git_show_tag_file "$TAG" readme.txt)"

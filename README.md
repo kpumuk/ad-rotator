@@ -23,7 +23,7 @@ mise run wp-start
 
 ## Releases
 
-Set the new version in the `adrotator.php` header and the `Stable tag` line of `readme.txt`, then push a plain Git tag such as `2.0.4` from `master`. The release workflow checks that the versions match, removes the files listed in [`.distignore`](.distignore), and publishes the rest to WordPress.org.
+Set the new version in the `adrotator.php` header and the `Stable tag` line of `readme.txt`, then push a plain Git tag such as `2.0.4` from `main`. The release workflow checks that the versions match, removes the files listed in [`.distignore`](.distignore), and publishes the rest to WordPress.org.
 
 To check a tag without publishing it, run the Release workflow by hand and leave `perform_deploy` off, or run:
 
@@ -31,7 +31,7 @@ To check a tag without publishing it, run the Release workflow by hand and leave
 DRY_RUN=1 bin/release-wordpress-org.sh 2.0.4
 ```
 
-The icons, banners, and screenshots for the plugin page live in [`.wordpress-org/assets`](.wordpress-org/assets/). When they change on `master`, the Sync WordPress.org Assets workflow publishes them to the SVN `assets/` directory without a release. The full-size originals in [`.wordpress-org/source`](.wordpress-org/source/) stay in Git only. To check a sync without publishing it, run:
+The icons, banners, and screenshots for the plugin page live in [`.wordpress-org/assets`](.wordpress-org/assets/). When they change on `main`, the Sync WordPress.org Assets workflow publishes them to the SVN `assets/` directory without a release. The full-size originals in [`.wordpress-org/source`](.wordpress-org/source/) stay in Git only. To check a sync without publishing it, run:
 
 ```sh
 DRY_RUN=1 bin/sync-wordpress-org-assets.sh
