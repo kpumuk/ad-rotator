@@ -3,6 +3,7 @@
 .gitignore
 .distignore
 .wp-env.json
+.wordpress-org
 
 README.md
 composer.json

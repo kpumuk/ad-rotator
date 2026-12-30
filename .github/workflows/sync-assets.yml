@@ -1,0 +1,39 @@
+name: Sync WordPress.org Assets
+
+on:
+  push:
+    branches:
+      - master
+    paths:
+      - ".wordpress-org/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sync-wordpress-org-assets
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Sync Assets
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/master'
+    environment: wordpress-org
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Install release dependencies
+        run: sudo apt-get update && sudo apt-get install -y rsync subversion
+
+      - name: Sync WordPress.org assets
+        env:
+          WPORG_USERNAME: ${{ secrets.WPORG_USERNAME }}
+          WPORG_PASSWORD: ${{ secrets.WPORG_PASSWORD }}
+        run: bin/sync-wordpress-org-assets.sh
