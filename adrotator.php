@@ -3,7 +3,7 @@
 Plugin Name: Ad Rotator
 Plugin URI: https://kpumuk.info/projects/wordpress-plugins/ad-rotator/
 Description: Simple widget to display random HTML code (advertisements) from a given group of HTML-chunks separated with <tt>&lt;!&#45;&#45;more&#45;&#45;&gt;</tt> on sidebar.
-Version: 2.0.4
+Version: 2.0.5
 Requires at least: 4.6
 Requires PHP: 7.0
 Author: Dmytro Shteflyuk

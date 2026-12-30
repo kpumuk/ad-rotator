@@ -4,7 +4,7 @@ Tags: ads, advertisements, widget, rotate, sidebar
 Requires at least: 4.6
 Requires PHP: 7.0
 Tested up to: 7.2
-Stable tag: 2.0.4
+Stable tag: 2.0.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -81,6 +81,10 @@ See *Migrating from the AdRotator plugin* in the plugin description.
 2. Sidebar with Ad Rotator widgets.
 
 == Changelog ==
+
+= 2.0.5 (December 30, 2026) =
+* The plugin can now be translated on WordPress.org.
+* The plugin now requires WordPress 4.6 or newer.
 
 = 2.0.4 (December 30, 2026) =
 * Fixed fatal error on PHP 8 caused by the old PHP 4 style constructor (Isuru Ratnayake).
