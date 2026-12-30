@@ -3,7 +3,7 @@ name: Sync WordPress.org Assets
 on:
   push:
     branches:
-      - master
+      - main
     paths:
       - ".wordpress-org/**"
   workflow_dispatch:
@@ -19,7 +19,7 @@ jobs:
   deploy:
     name: Sync Assets
     runs-on: ubuntu-latest
-    if: github.ref == 'refs/heads/master'
+    if: github.ref == 'refs/heads/main'
     environment: wordpress-org
 
     steps:
