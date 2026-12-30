@@ -2,8 +2,8 @@
 Contributors: kpumuk
 Tags: ads, advertisements, ad, widget, rotate, sidebar, adsense, clicksor, chitika
 Requires at least: 2.9
-Tested up to: 2.8.2
-Stable tag: 2.0.3
+Tested up to: 7.2
+Stable tag: 2.0.4
 
 Ad Rotator is a simple widget to display random HTML code (advertisements)
 from a given group of HTML-chunks on sidebar.
@@ -99,10 +99,12 @@ AdRotator plugin* section.
 
 == Changelog ==
 
-= Unreleased =
+= 2.0.4 (December 30, 2026) =
 * Fixed fatal error on PHP 8 caused by the old PHP 4 style constructor (Isuru Ratnayake).
 * Register the widget on `widgets_init` so it is available to sidebars.
 * Replaced deprecated `attribute_escape()` with `esc_attr()`.
+* Fixed backslashes added to ads saved by users who are not allowed to post unfiltered HTML. Ads that already have them need to be corrected and saved again.
+* The plugin now requires WordPress 2.9 or newer.
 
 = 2.0.3 (July 30, 2009) =
 * Fixed problem with backslashes appearing inside HTML (thanks to <a href="http://www.maxxkremer.com/">Maxx Kremer</a>).
