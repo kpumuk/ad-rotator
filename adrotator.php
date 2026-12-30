@@ -1,11 +1,15 @@
 <?php
 /*
 Plugin Name: Ad Rotator
-Plugin URI: http://kpumuk.info/projects/wordpress-plugins/ad-rotator/
+Plugin URI: https://kpumuk.info/projects/wordpress-plugins/ad-rotator/
 Description: Simple widget to display random HTML code (advertisements) from a given group of HTML-chunks separated with <tt>&lt;!&#45;&#45;more&#45;&#45;&gt;</tt> on sidebar.
-Version: 2.0.3
+Version: 2.0.4
+Requires at least: 2.9
+Requires PHP: 7.0
 Author: Dmytro Shteflyuk
-Author URI: http://kpumuk.info/
+Author URI: https://kpumuk.info/
+License: GPL-2.0-or-later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
 */
 
 /*  Copyright 2006-2009  Dmytro Shteflyuk  (email: kpumuk@kpumuk.info)
@@ -25,6 +29,8 @@ Author URI: http://kpumuk.info/
     Foundation, Inc., 59 Temple Place, Suite 330, Boston, MA  02111-1307  USA
 */
 
+if (!defined('ABSPATH')) exit;
+
 class Ad_Rotator_Widget extends WP_Widget {
   function __construct() {
     $widget_ops = array('classname' => 'widget_ad_rotator', 'description' => __('Rotate ads on your sidebar'));
@@ -36,7 +42,7 @@ class Ad_Rotator_Widget extends WP_Widget {
     extract($args);
     
     $title = apply_filters('widget_title', empty($instance['title']) ? '' : $instance['title']);
-    $text = $instance['text'];
+    $text = $instance['text'] ?? '';
     $chunks = explode('<!--more-->', $text);
     $chunkno = mt_rand(0, sizeof($chunks) - 1);
 
@@ -49,19 +55,19 @@ class Ad_Rotator_Widget extends WP_Widget {
   
   function update($new_instance, $old_instance) {
     $instance = $old_instance;
-    $instance['title'] = strip_tags($new_instance['title']);
+    $instance['title'] = strip_tags($new_instance['title'] ?? '');
+    $text = $new_instance['text'] ?? '';
     if (current_user_can('unfiltered_html'))
-      $instance['text'] = $new_instance['text'];
+      $instance['text'] = $text;
     else
-      $instance['text'] = wp_filter_post_kses($new_instance['text']);
+      $instance['text'] = wp_kses_post($text);
 
     return $instance;
   }
 
   function form($instance) {
-    $instance = wp_parse_args((array)$instance, array('title' => '', 'text' => ''));
-    $title = strip_tags($instance['title']);
-    $text = format_to_edit($instance['text']);
+    $title = strip_tags($instance['title'] ?? '');
+    $text = format_to_edit($instance['text'] ?? '');
 ?>    
     <p>
       <label for="<?php echo $this->get_field_id('title'); ?>">

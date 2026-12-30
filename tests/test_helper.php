@@ -3,6 +3,8 @@
 WordPress stand-ins for the unit tests, which run without WordPress
 */
 
+define('ABSPATH', dirname(__DIR__) . '/');
+
 $GLOBALS['wp_actions'] = array();
 $GLOBALS['wp_registered_widget_classes'] = array();
 $GLOBALS['wp_can_unfiltered_html'] = false;
@@ -25,6 +27,6 @@ function add_action($name, $function) { $GLOBALS['wp_actions'][$name][] = $funct
 function register_widget($class) { $GLOBALS['wp_registered_widget_classes'][$class] = new $class(); }
 function apply_filters($name, $value) { return $value; }
 function current_user_can($capability) { return 'unfiltered_html' === $capability && $GLOBALS['wp_can_unfiltered_html']; }
-function wp_filter_post_kses($text) { return 'filtered:' . $text; }
+function wp_kses_post($text) { return 'filtered:' . $text; }
 
 require_once dirname(__DIR__) . '/adrotator.php';

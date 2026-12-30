@@ -1,96 +1,79 @@
 === Ad Rotator ===
 Contributors: kpumuk
-Tags: ads, advertisements, ad, widget, rotate, sidebar, adsense, clicksor, chitika
-Requires at least: 2.8.0
-Tested up to: 2.8.2
-Stable tag: 2.0.3
+Tags: ads, advertisements, widget, rotate, sidebar
+Requires at least: 2.9
+Requires PHP: 7.0
+Tested up to: 7.2
+Stable tag: 2.0.4
+License: GPLv2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Ad Rotator is a simple widget to display random HTML code (advertisements)
-from a given group of HTML-chunks on sidebar.
+A simple widget that shows a random ad, or any other piece of HTML, from a list you provide.
 
 == Description ==
 
-Ad Rotator is a simple WordPress widget to display random HTML code
-from a given group of HTML-chunks separated with `<!--more-->`
-on sidebar. Basically it shows different HTML every time you requesting
-page. There are infinite number of instances of this widget may exist.
+Ad Rotator is a simple WordPress widget that displays random HTML code from a list of HTML chunks separated with `<!--more-->`. Each time a page is generated, the widget picks one of the chunks. You can add as many Ad Rotator widgets as you like.
+
+If your site uses a page cache, visitors see the same ad until the cached page is refreshed.
 
 = Support =
 
-If you have any suggestions, found a bug, or just wanted to say "thank
-you",– feel free to email me <a href="mailto:kpumuk@kpumuk.info">kpumuk@kpumuk.info</a>.
-Promise, I will answer every email I received.
+If you have any suggestions, found a bug, or just wanted to say "thank you", feel free to email me at [kpumuk@kpumuk.info](mailto:kpumuk@kpumuk.info).
 
-If you want to contribute your code, see the *Development* section under
-the *Other Notes* tab.
+If you want to contribute code, see the *Development* section.
 
-= Migrating from AdRotator plugin =
+= Migrating from the AdRotator plugin =
 
-<a href="http://blog.taragana.com/index.php/archive/wordpress-plugin-adrotator-rotate-your-ads-including-adsense-dynamically/">AdRotator</a>
-plugin is a simple file-based ad rotation solution. It was developed by
-Angsuman Chakraborty long time ago, but occasionally we have the same
-plugin names from WordPress' point of view. If you are using this plugin,
-you may click upgrade link from your *Plugins* page and it being replaced
-with Ad Rotator widget.
+AdRotator is a simple file-based ad rotation plugin that Angsuman Chakraborty developed a long time ago. It happens to have the same name as this plugin from WordPress' point of view, so clicking the upgrade link on your *Plugins* page could replace it with Ad Rotator. Your theme then fails with the error `'getad()' function is undefined`.
 
-So now you have two ways to solve the problem `'getad()' function is undefined`:
-1. you can download AdRotator and ignore upgrade notices, or
-2. you can upgrade your theme to use Ad Rotator Widget.
+To fix it, update your theme to use the Ad Rotator widget. First, register a widget area in the `functions.php` file of your theme:
 
-Here is how to upgrade your theme. Find all occurrences of `getad` function,
-and replace them with something like this:
+    add_action('widgets_init', function () {
+      register_sidebar(array(
+        'name' => 'Ad area',
+        'id' => 'ad-area',
+        'before_widget' => '',
+        'after_widget' => '',
+        'before_title' => '',
+        'after_title' => ''
+      ));
+    });
 
-    register_sidebar(array(
-      'name' => 'ad-area',
-      'id' => 'ad-area',
-      'before_widget' => '',
-      'after_widget' => '',
-      'before_title' => '',
-      'after_title' => ''
-    ));
+Then find all calls to the `getad` function in your theme, and replace each of them with this one:
 
-Make sure you've replaced `ad-area` with the name suitable for you. Also
-you can specify additional options, like `before_title` and `after_title`.
+    dynamic_sidebar('ad-area');
 
-Then open the *Appearence/Widgets* page in *Site Admin* and configure
-Ad Rotator widget instances for your advertisements area. Just take into
-account, that in files for AdRotator ads are separated with new line
-character (ie each line means separate ad), but in Ad Rotator widget
-you should separate you blocks with `<!--more-->` (so each of them
-may contain more then one line.)
+You can replace `ad-area` with any name that suits you, as long as it is the same in both places.
 
-Anyways, sorry for сonfusion, I did not want to сheat on you.
+Finally, open the *Appearance > Widgets* page in *Site Admin* and add an Ad Rotator widget to the new area. In AdRotator files every line is a separate ad. In the Ad Rotator widget, separate ads with `<!--more-->`, so each of them may contain more than one line.
+
+Sorry for the confusion!
 
 == Installation ==
 
-1. Download and unpack plugin files to the `wp-content/plugins/ad-rotator`
-   directory.
-2. Enable **Ad Rotator** plugin on your *Plugins* page in
-   *Site Admin*.
-3. Go to the *Appearence/Widgets* page in *Site Admin* and drag as
-   many Ad Rotator widgets to your sidebars as you wish. Configure
-   instances separating HTML blocks with `<!--more-->`. Save changes.
-4. Now on Ad Rotator blocks should appear on your sidebars.
+1. Install **Ad Rotator** from the *Plugins > Add Plugin* page in *Site Admin*, or unpack the plugin files to the `wp-content/plugins/ad-rotator` directory.
+2. Activate **Ad Rotator** on the *Plugins* page.
+3. Go to the *Appearance > Widgets* page and add as many Ad Rotator widgets to your sidebars as you wish. Separate HTML chunks with `<!--more-->` and save your changes.
+
+The *Widgets* page is available only when your theme has widget areas. Block themes usually do not have them.
 
 == Frequently Asked Questions ==
 
-= How to enter several ads to a single text box? =
+= How do I enter several ads in a single text box? =
 
-Separate your ad blocks with `<!--more-->` sequence.
+Separate your ads with `<!--more-->`.
 
-= How many ads every instance of widget could handle? =
+= How many ads can one widget handle? =
 
-Number of advertisements in each instance is unlimited.
+There is no limit.
 
 = Can I use Google AdSense code as one of my ads? =
 
-Of course, you can use any HTML you wish (AdSense, Clicksor, Chitika,
-and everything else).
+Yes, you can use any HTML, including ad network scripts, if your account is allowed to post unfiltered HTML. Administrators are by default, except on multisite networks, where only super admins are. For everyone else, WordPress removes scripts and other unsafe code when the widget is saved.
 
-= WordPress shows `'getad()' function is undefined` error =
+= WordPress shows the `'getad()' function is undefined` error =
 
-See explanation on the *Description* page in *Migrating from
-AdRotator plugin* section.
+See *Migrating from the AdRotator plugin* in the plugin description.
 
 == Screenshots ==
 
@@ -99,13 +82,17 @@ AdRotator plugin* section.
 
 == Changelog ==
 
-= Unreleased =
+= 2.0.4 (December 30, 2026) =
 * Fixed fatal error on PHP 8 caused by the old PHP 4 style constructor (Isuru Ratnayake).
 * Register the widget on `widgets_init` so it is available to sidebars.
 * Replaced deprecated `attribute_escape()` with `esc_attr()`.
+* Fixed backslashes added to ads saved by users who are not allowed to post unfiltered HTML. Ads that already have them need to be corrected and saved again.
+* Fixed PHP warnings logged when a widget has no settings yet, and errors logged when the plugin file is requested directly.
+* The plugin now requires WordPress 2.9 and PHP 7.0 or newer.
+* Corrected the instructions for migrating from the AdRotator plugin.
 
 = 2.0.3 (July 30, 2009) =
-* Fixed problem with backslashes appearing inside HTML (thanks to <a href="http://www.maxxkremer.com/">Maxx Kremer</a>).
+* Fixed problem with backslashes appearing inside HTML (thanks to Maxx Kremer).
 
 = 2.0.2 (July 29, 2009) =
 * Added section *Migrating from AdRotator plugin* in readme.txt.
@@ -126,12 +113,9 @@ AdRotator plugin* section.
 
 == Development ==
 
-Sources of this plugin are available both in SVN and Git:
+The source code of this plugin is available in both Git and SVN:
 
-* <a href="http://svn.wp-plugins.org/ad-rotator/">WordPress SVN repository</a>
-* <a href="http://github.com/kpumuk/ad-rotator/">GitHub</a>
+* [GitHub](https://github.com/kpumuk/ad-rotator)
+* [WordPress SVN repository](https://plugins.svn.wordpress.org/ad-rotator/)
 
-Feel free to check them out, make your changes and send me patches.
-Promise, I will apply every patch (of course, if they add a value to the
-product). Email for patches, suggestions, or bug reports:
-<a href="mailto:kpumuk@kpumuk.info">kpumuk@kpumuk.info</a>.
+Feel free to check it out, make your changes, and send me a pull request on GitHub. You can also email patches, suggestions, and bug reports to [kpumuk@kpumuk.info](mailto:kpumuk@kpumuk.info).

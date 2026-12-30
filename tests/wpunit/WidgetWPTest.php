@@ -34,6 +34,28 @@ class WidgetWPTest extends WP_UnitTestCase
         $this->assertStringNotContainsString('<!--more-->', $html);
     }
 
+    public function test_newly_added_widget_without_settings_logs_nothing()
+    {
+        $messages = array();
+        set_error_handler(function ($level, $message) use (&$messages) {
+            $messages[] = $message;
+            return true;
+        });
+
+        try {
+            // The Widgets screen asks for the form and a preview before anything is saved.
+            $request = new WP_REST_Request('POST', '/wp/v2/widget-types/ad_rotator/encode');
+            $response = rest_do_request($request);
+            the_widget('Ad_Rotator_Widget');
+        } finally {
+            restore_error_handler();
+            $this->setOutputCallback('__return_empty_string');
+        }
+
+        $this->assertSame(200, $response->get_status());
+        $this->assertSame(array(), $messages);
+    }
+
     public function test_user_with_unfiltered_html_saves_ad_code_exactly()
     {
         $code = "<script>show(\"ad\", 'C:\\\\ads');</script>\n<!--more-->\n<iframe src=\"https://example.com/\"></iframe>";
@@ -41,13 +63,17 @@ class WidgetWPTest extends WP_UnitTestCase
         $this->assertSame($code, $this->saveWidget('', $code)['text']);
     }
 
+    public function test_user_without_unfiltered_html_saves_quotes_and_backslashes_exactly()
+    {
+        $this->denyUnfilteredHtml();
+        $code = "<a href=\"https://example.com/\">it's C:\\ads</a>\n<!--more-->\n<p>second</p>";
+
+        $this->assertSame($code, $this->saveWidget('', $code)['text']);
+    }
+
     public function test_user_without_unfiltered_html_cannot_save_scripts()
     {
-        $deny = function ($capabilities) {
-            $capabilities['unfiltered_html'] = false;
-            return $capabilities;
-        };
-        add_filter('user_has_cap', $deny);
+        $this->denyUnfilteredHtml();
 
         $text = $this->saveWidget('', '<p>ad</p><!--more--><script>alert(1)</script><p>other</p>')['text'];
 
@@ -66,6 +92,14 @@ class WidgetWPTest extends WP_UnitTestCase
 
         $this->assertStringContainsString('value="A &quot;quoted&quot; title"', $html);
         $this->assertStringNotContainsString('<script>', $html);
+    }
+
+    private function denyUnfilteredHtml()
+    {
+        add_filter('user_has_cap', function ($capabilities) {
+            $capabilities['unfiltered_html'] = false;
+            return $capabilities;
+        });
     }
 
     /**
