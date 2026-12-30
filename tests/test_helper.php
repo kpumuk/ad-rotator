@@ -3,6 +3,8 @@
 WordPress stand-ins for the unit tests, which run without WordPress
 */
 
+define('ABSPATH', dirname(__DIR__) . '/');
+
 $GLOBALS['wp_actions'] = array();
 $GLOBALS['wp_registered_widget_classes'] = array();
 $GLOBALS['wp_can_unfiltered_html'] = false;

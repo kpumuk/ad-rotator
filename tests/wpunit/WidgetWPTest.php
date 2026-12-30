@@ -34,6 +34,28 @@ class WidgetWPTest extends WP_UnitTestCase
         $this->assertStringNotContainsString('<!--more-->', $html);
     }
 
+    public function test_newly_added_widget_without_settings_logs_nothing()
+    {
+        $messages = array();
+        set_error_handler(function ($level, $message) use (&$messages) {
+            $messages[] = $message;
+            return true;
+        });
+
+        try {
+            // The Widgets screen asks for the form and a preview before anything is saved.
+            $request = new WP_REST_Request('POST', '/wp/v2/widget-types/ad_rotator/encode');
+            $response = rest_do_request($request);
+            the_widget('Ad_Rotator_Widget');
+        } finally {
+            restore_error_handler();
+            $this->setOutputCallback('__return_empty_string');
+        }
+
+        $this->assertSame(200, $response->get_status());
+        $this->assertSame(array(), $messages);
+    }
+
     public function test_user_with_unfiltered_html_saves_ad_code_exactly()
     {
         $code = "<script>show(\"ad\", 'C:\\\\ads');</script>\n<!--more-->\n<iframe src=\"https://example.com/\"></iframe>";

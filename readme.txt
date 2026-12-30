@@ -87,6 +87,7 @@ See *Migrating from the AdRotator plugin* in the plugin description.
 * Register the widget on `widgets_init` so it is available to sidebars.
 * Replaced deprecated `attribute_escape()` with `esc_attr()`.
 * Fixed backslashes added to ads saved by users who are not allowed to post unfiltered HTML. Ads that already have them need to be corrected and saved again.
+* Fixed PHP warnings logged when a widget has no settings yet, and errors logged when the plugin file is requested directly.
 * The plugin now requires WordPress 2.9 and PHP 7.0 or newer.
 * Corrected the instructions for migrating from the AdRotator plugin.
 
