@@ -1,11 +1,15 @@
 <?php
 /*
 Plugin Name: Ad Rotator
-Plugin URI: http://kpumuk.info/projects/wordpress-plugins/ad-rotator/
+Plugin URI: https://kpumuk.info/projects/wordpress-plugins/ad-rotator/
 Description: Simple widget to display random HTML code (advertisements) from a given group of HTML-chunks separated with <tt>&lt;!&#45;&#45;more&#45;&#45;&gt;</tt> on sidebar.
 Version: 2.0.4
+Requires at least: 2.9
+Requires PHP: 7.0
 Author: Dmytro Shteflyuk
-Author URI: http://kpumuk.info/
+Author URI: https://kpumuk.info/
+License: GPL-2.0-or-later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
 */
 
 /*  Copyright 2006-2009  Dmytro Shteflyuk  (email: kpumuk@kpumuk.info)
