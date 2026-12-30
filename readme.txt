@@ -99,6 +99,11 @@ AdRotator plugin* section.
 
 == Changelog ==
 
+= Unreleased =
+* Fixed fatal error on PHP 8 caused by the old PHP 4 style constructor (Isuru Ratnayake).
+* Register the widget on `widgets_init` so it is available to sidebars.
+* Replaced deprecated `attribute_escape()` with `esc_attr()`.
+
 = 2.0.3 (July 30, 2009) =
 * Fixed problem with backslashes appearing inside HTML (thanks to <a href="http://www.maxxkremer.com/">Maxx Kremer</a>).
 

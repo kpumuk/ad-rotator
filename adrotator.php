@@ -26,10 +26,10 @@ Author URI: http://kpumuk.info/
 */
 
 class Ad_Rotator_Widget extends WP_Widget {
-  function Ad_Rotator_Widget() {
+  function __construct() {
     $widget_ops = array('classname' => 'widget_ad_rotator', 'description' => __('Rotate ads on your sidebar'));
     $control_ops = array('width' => 400, 'height' => 350);
-    $this->WP_Widget('ad_rotator', __('Ad Rotator'), $widget_ops, $control_ops);
+    parent::__construct('ad_rotator', __('Ad Rotator'), $widget_ops, $control_ops);
   }
   
   function widget($args, $instance) {
@@ -66,7 +66,7 @@ class Ad_Rotator_Widget extends WP_Widget {
     <p>
       <label for="<?php echo $this->get_field_id('title'); ?>">
         Title:
-        <input class="widefat" id="<?php echo $this->get_field_id('title'); ?>" name="<?php echo $this->get_field_name('title'); ?>" type="text" value="<?php echo attribute_escape($title); ?>" />
+        <input class="widefat" id="<?php echo $this->get_field_id('title'); ?>" name="<?php echo $this->get_field_name('title'); ?>" type="text" value="<?php echo esc_attr($title); ?>" />
       </label>
     </p>
     <p><label for="<?php echo $this->get_field_id('text'); ?>">HTML Text (chunks are separated with <tt>&lt;!--more--&gt;</tt>):</label></p>
@@ -79,6 +79,6 @@ function register_Ad_Rotator_Widget(){
   register_widget('Ad_Rotator_Widget');
 }
 
-add_action('init', 'register_Ad_Rotator_Widget', 1);
+add_action('widgets_init', 'register_Ad_Rotator_Widget');
 
 ?>
