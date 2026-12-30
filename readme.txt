@@ -3,7 +3,7 @@ Contributors: kpumuk
 Tags: ads, advertisements, ad, widget, rotate, sidebar, adsense, clicksor, chitika
 Requires at least: 2.8.0
 Tested up to: 2.8.2
-Stable tag: 2.0.2
+Stable tag: 2.0.3
 
 Ad Rotator is a simple widget to display random HTML code (advertisements)
 from a given group of HTML-chunks on sidebar.
@@ -98,6 +98,14 @@ AdRotator plugin* section.
 2. Sidebar with Ad Rotator widgets.
 
 == Changelog ==
+
+= Unreleased =
+* Fixed fatal error on PHP 8 caused by the old PHP 4 style constructor (Isuru Ratnayake).
+* Register the widget on `widgets_init` so it is available to sidebars.
+* Replaced deprecated `attribute_escape()` with `esc_attr()`.
+
+= 2.0.3 (July 30, 2009) =
+* Fixed problem with backslashes appearing inside HTML (thanks to <a href="http://www.maxxkremer.com/">Maxx Kremer</a>).
 
 = 2.0.2 (July 29, 2009) =
 * Added section *Migrating from AdRotator plugin* in readme.txt.
