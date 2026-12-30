@@ -20,3 +20,15 @@ mise run wp-start
 ```
 
 `mise run test` runs the fast unit tests, which use stand-ins for WordPress. `mise run test-wp` runs the integration tests inside WordPress, using the copy that `bin/install-wp-tests.sh` downloads. `mise run wp-start` starts a local site with the plugin active at `http://localhost:8888`; log in as `admin` with the password `password`.
+
+## Releases
+
+Set the new version in the `adrotator.php` header and the `Stable tag` line of `readme.txt`, then push a plain Git tag such as `2.0.4` from `master`. The release workflow checks that the versions match, removes the files listed in [`.distignore`](.distignore), and publishes the rest to WordPress.org.
+
+To check a tag without publishing it, run the Release workflow by hand and leave `perform_deploy` off, or run:
+
+```sh
+DRY_RUN=1 bin/release-wordpress-org.sh 2.0.4
+```
+
+Publishing needs the `WPORG_USERNAME` and `WPORG_PASSWORD` secrets in the `wordpress-org` GitHub environment.
