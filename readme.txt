@@ -18,7 +18,7 @@ If your site uses a page cache, visitors see the same ad until the cached page i
 
 = Support =
 
-If you have any suggestions, found a bug, or just wanted to say "thank you", feel free to email me at [kpumuk@kpumuk.info](mailto:kpumuk@kpumuk.info). I promise to answer every email I receive.
+If you have any suggestions, found a bug, or just wanted to say "thank you", feel free to email me at [kpumuk@kpumuk.info](mailto:kpumuk@kpumuk.info).
 
 If you want to contribute code, see the *Development* section.
 
